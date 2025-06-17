@@ -19,17 +19,17 @@ python -m pip install --pre -i https://pypi.anaconda.org/scipy-wheels-nightly/si
 ```
 
 ## MacOS (ARM)
-We are in the processof figuring out how to optimize SuperLU on MacOS. More information will follow.
+We are in the process of figuring out how to optimize SuperLU on MacOS. More information will follow.
 
 ## Linux
 It is currently not known how Scipy runs on Linux.
 
 ## Compatibility table
-|    OS   | Arch. | Python <= 3.11 | Python > 3.11 |
-| ------- | ----- | -------------- | ------------- |
-| Windows | Intel |       x        |       x       |
-| Windows |  AMD  |                |               |
-| MacOS   | Intel |                |               |
-| MacOS   |  ARM  |                |               |
-| Linux   | Intel |                |               |
-| Linux   |  AMD  |                |               |
+|    OS   | Arch. | PyPARDISO | OpenBLAS SuperLU |
+| ------- | ----- | --------- | ---------------- |
+| Windows | Intel |  &#9745;  |                  |
+| Windows |  AMD  |           |                  |
+| MacOS   | Intel |           |                  |
+| MacOS   |  ARM  |           |                  |
+| Linux   | Intel |           |                  |
+| Linux   |  AMD  |           |                  |
