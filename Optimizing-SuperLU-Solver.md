@@ -8,6 +8,16 @@ We are working on writing the solvers such that *EMerge* works "out of the box" 
 
 ## Checking the current backend
 If you create your simulation with loglevel set to DEBUG `fem.Simulation3D(..., loglevel='DEBUG') as m:` you will be able to see which version of Scipy is used during startup.
+```
+2025-06-17 21:44:46.766 | DEBUG    |  -    Scipy BLAS Build Dependencies info:
+2025-06-17 21:44:46.767 | DEBUG    |  -      - name: openblas
+2025-06-17 21:44:46.767 | DEBUG    |  -      - found: True
+2025-06-17 21:44:46.767 | DEBUG    |  -      - version: 0.3.21.dev
+2025-06-17 21:44:46.767 | DEBUG    |  -      - detection method: pkgconfig
+2025-06-17 21:44:46.767 | DEBUG    |  -      - include directory: /usr/local/include
+2025-06-17 21:44:46.767 | DEBUG    |  -      - lib directory: /usr/local/lib
+2025-06-17 21:44:46.767 | DEBUG    |  -      - openblas configuration: USE_64BITINT= DYNAMIC_ARCH=1 DYNAMIC_OLDER= NO_CBLAS= NO_LAPACK= NO_LAPACKE= NO_AFFINITY=1 USE_OPENMP= SANDYBRIDGE MAX_THREADS=3
+```
 
 ## Windows
 Up to know, it seems that Scipy automatically takes the right libraries. Once people report issues with Scipy more information will follow.
