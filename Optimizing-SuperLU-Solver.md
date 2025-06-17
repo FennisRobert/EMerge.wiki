@@ -67,7 +67,7 @@ SuperLU runs on all operating systems. The following table summarises the known 
 |    OS   | Arch. | PyPARDISO | SuperLU | SuperLU (OpenBLAS) |
 | ------- | ----- | --------- | ------- | ------------------ |
 | Windows | Intel |     ✅    |    ✅    | ✅ |
-| Windows |  AMD  |     ❓     |    ✅    | ❓ |
+| Windows |  AMD  |     ✅     |    ✅    | ❓ |
 | MacOS   | Intel |     ✅    |    ✅    | Python <=3.11 |
 | MacOS   |  ARM  |     ❌    |    ✅    | ❓ |
 | Linux   | Intel |     ❓     |    ✅    | ❓ |
