@@ -12,7 +12,7 @@ Then
 pyenv install 3.12.3
 pyenv local 3.12.3
 pip install "scipy>=1.12"
-pip install scipy-openblas
+pip install scipy-openblas64
 ```
 
 =MacOS (ARM)
