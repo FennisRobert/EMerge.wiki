@@ -9,6 +9,8 @@ On older MacOS Intel systems it is known that Scipy doesn't always install Scipy
 * Python version <=3.12
 Then install scipy using:
 ```
+export CMAKE_BUILD_PARALLEL_LEVEL=8
+export MAKEFLAGS="-j8"
 pip install --no-binary=:all: scipy  \
     --config-settings="--blas=openblas" \
     --config-settings="--lapack=openblas"
