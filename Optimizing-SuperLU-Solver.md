@@ -5,7 +5,7 @@ The parallel solver makes use of the SuperLU algorithm included in Scipy. SuperL
 Up to know, it seems that Scipy automatically takes the right libraries. Once people report issues with Scipy more information will follow.
 
 ## MacOS (Intel)
-On older MacOS Intel systems it is known that Scipy doesn't always install Scipy with the right backend. For that reason we propose the following recipe.
+On older MacOS Intel systems it is known that Scipy doesn't always install Scipy with the right backend. For that reason we propose the following recipe courtesy of reddit user /u/Swipecat.
 * Python version <=3.11
 Uninstall existing scipy and numpy builds.
 ```
