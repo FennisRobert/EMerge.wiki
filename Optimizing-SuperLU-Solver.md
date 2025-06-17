@@ -7,11 +7,14 @@ Up to know, it seems that Scipy automatically takes the right libraries. Once pe
 ## MacOS (Intel)
 On older MacOS Intel systems it is known that Scipy doesn't always install Scipy with the right backend. For that reason we propose the following recipe.
 * Python version <=3.12
-Then 
+Then install scipy using:
 ```
-pyenv install 3.12.3
-pyenv local 3.12.3
-pip install "scipy>=1.12"
+pip install --no-binary=:all: scipy  \
+    --config-settings="--blas=openblas" \
+    --config-settings="--lapack=openblas"
+```
+Finally install scipy-openblas64
+```
 pip install scipy-openblas64
 ```
 
