@@ -1,5 +1,13 @@
 # Introduction
-The parallel solver makes use of the SuperLU algorithm included in Scipy. SuperLU is significantly faster (2x to 3x) when running on openblas libraries than some others. The goal of this page is to check and make sure that SuperLU is compiled with the appropriate backend.
+One of the core philosophies of *EMerge* is that is should be easy to use and install without complicated package dependencies. 
+Sadly, due to differences in compatibility of high performance libraries, this is not always as easy as we hope. Different Python versions on different operating systems with different package managers may see different results.
+
+As far as we know, the base SuperLU implementation will work on all operating systems. However, as far as we know, the OpenBLAS backend of Scipy is about 2 to 3 times faster than other backends. The level of optimisation with parallel threads also varies.
+
+We are working on writing the solvers such that *EMerge* works "out of the box" as well as possible. To assist with optimization we have the following instructions.
+
+## Checking the current backend
+If you create your simulation with loglevel set to DEBUG `fem.Simulation3D(..., loglevel='DEBUG') as m:` you will be able to see which version of Scipy is used during startup.
 
 ## Windows
 Up to know, it seems that Scipy automatically takes the right libraries. Once people report issues with Scipy more information will follow.
@@ -17,6 +25,12 @@ Then install the anaconda version of scipy and numpy
 python -m pip install --pre -i https://pypi.anaconda.org/scipy-wheels-nightly/simple scipy
 python -m pip install --pre -i https://pypi.anaconda.org/scipy-wheels-nightly/simple numpy
 ```
+
+It is known that this installation may output the following line in your terminal when importing emerge.
+```
+/bin/sh: lscpu: command not found
+```
+As far as its known, this is harmless.
 
 ## MacOS (ARM)
 We are in the process of figuring out how to optimise SuperLU on MacOS. More information will follow.
