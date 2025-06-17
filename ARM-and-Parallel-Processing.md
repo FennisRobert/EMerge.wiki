@@ -13,7 +13,4 @@ with fem.Simulation3D(...) as m:
     # Generate your geometry
     # Setup your physics
     data = m.physics.frequency_domain_par(njobs=3) 
-
-if __name__ == "__main__":
-    main()
 ```
