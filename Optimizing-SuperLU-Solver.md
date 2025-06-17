@@ -1,10 +1,10 @@
 # Introduction
-One of the core philosophies of *EMerge* is that is should be easy to use and install without complicated package dependencies. 
+One of the core philosophies of **EMerge** is that is should be easy to use and install without complicated package dependencies. 
 Sadly, due to differences in compatibility of high performance libraries, this is not always as easy as we hope. Different Python versions on different operating systems with different package managers may see different results.
 
 As far as we know, the base SuperLU implementation will work on all operating systems. However, as far as we know, the OpenBLAS backend of Scipy is about 2 to 3 times faster than other backends. The level of optimisation with parallel threads also varies.
 
-We are working on writing the solvers such that *EMerge* works "out of the box" as well as possible. To assist with optimization we have the following instructions.
+We are working on writing the solvers such that **EMerge** works "out of the box" as well as possible. To assist with optimization we have the following instructions.
 
 ## Checking the current backend
 If you create your simulation with loglevel set to DEBUG `fem.Simulation3D(..., loglevel='DEBUG') as m:` you will be able to see which scipy BLAS dependencies are used (if any).
@@ -64,7 +64,7 @@ It is currently not known how Scipy runs on Linux.
 ## Compatibility table
 SuperLU runs on all operating systems. The following table summarises the known compatibility of the direct solver libraries with different operating systems and CPU architectures.
 
-|    OS   | Arch. | PyPARDISO | SuperLU | SuperLU (OpenBLAS) |
+|  **OS** | **Arch.** | **PyPARDISO** | **SuperLU** | **SuperLU (OpenBLAS)** |
 | ------- | ----- | --------- | ------- | ------------------ |
 | Windows | Intel |     ✅    |    ✅    | ✅ |
 | Windows |  AMD  |     ✅     |    ✅    | ❓ |
