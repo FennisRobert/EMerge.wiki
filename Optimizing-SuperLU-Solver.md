@@ -2,7 +2,7 @@
 One of the core philosophies of **EMerge** is that is should be easy to use and install without complicated package dependencies. 
 Sadly, due to differences in compatibility of high performance libraries, this is not always as easy as we hope. Different Python versions on different operating systems with different package managers may see different results.
 
-As far as we know, the base SuperLU implementation will work on all operating systems. However, as far as we know, the OpenBLAS backend of Scipy is about 2 to 3 times faster than other backends. The level of optimisation with parallel threads also varies.
+As far as we know, SuperLU will work on all operating systems. However, the OpenBLAS backend of Scipy that contains SuperLU is about 2 to 3 times faster than other backends. The level of optimisation with parallel threads also varies. Getting SuperLU to work with OpenBLAS is not always easy.
 
 We are working on writing the solvers such that **EMerge** works "out of the box" as well as possible. To assist with optimization we have the following instructions.
 
