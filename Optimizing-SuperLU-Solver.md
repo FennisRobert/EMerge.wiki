@@ -27,7 +27,7 @@ It is currently not known how Scipy runs on Linux.
 ## Compatibility table
 |    OS   | Arch. | PyPARDISO | OpenBLAS SuperLU |
 | ------- | ----- | --------- | ---------------- |
-| Windows | Intel |  &#9745;  |                  |
+| Windows | Intel |  ✅  |                  |
 | Windows |  AMD  |           |                  |
 | MacOS   | Intel |           |                  |
 | MacOS   |  ARM  |           |                  |
