@@ -25,8 +25,11 @@ We are in the processof figuring out how to optimize SuperLU on MacOS. More info
 It is currently not known how Scipy runs on Linux.
 
 ## Compatibility table
-| Month    | Savings |
-| -------- | ------- |
-| January  | $250    |
-| February | $80     |
-| March    | $420    |
+|    OS   | Arch. | Python <= 3.11 | Python > 3.11 |
+| ------- | ----- | -------------- | ------------- |
+| Windows | Intel |       x        |       x       |
+| Windows |  AMD  |                |               |
+| MacOS   | Intel |                |               |
+| MacOS   |  ARM  |                |               |
+| Linux   | Intel |                |               |
+| Linux   |  AMD  |                |               |
