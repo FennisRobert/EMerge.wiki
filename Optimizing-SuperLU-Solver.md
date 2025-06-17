@@ -6,7 +6,7 @@ Up to know, it seems that Scipy automatically takes the right libraries. Once pe
 
 ## MacOS (Intel)
 On older MacOS Intel systems it is known that Scipy doesn't always install Scipy with the right backend. For that reason we propose the following recipe.
-* Python version <=3.12
+* Python version <=3.11
 Uninstall existing scipy and numpy builds.
 ```
 pip uninstall scipy
