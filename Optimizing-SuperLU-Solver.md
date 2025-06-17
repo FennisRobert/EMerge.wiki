@@ -11,8 +11,8 @@ Then
 ```
 pyenv install 3.12.3
 pyenv local 3.12.3
-pip install "scipy>=1.12"          # pulls MKL wheel
-pip install scipy-openblas         # or doraa-scipy-openblas wheel
+pip install "scipy>=1.12"
+pip install scipy-openblas
 ```
 
 =MacOS (ARM)
