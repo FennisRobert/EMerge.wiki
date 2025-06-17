@@ -24,3 +24,9 @@ We are in the processof figuring out how to optimize SuperLU on MacOS. More info
 ## Linux
 It is currently not known how Scipy runs on Linux.
 
+## Compatibility table
+| Month    | Savings |
+| -------- | ------- |
+| January  | $250    |
+| February | $80     |
+| March    | $420    |
