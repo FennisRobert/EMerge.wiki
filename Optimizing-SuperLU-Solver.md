@@ -7,7 +7,8 @@ As far as we know, the base SuperLU implementation will work on all operating sy
 We are working on writing the solvers such that *EMerge* works "out of the box" as well as possible. To assist with optimization we have the following instructions.
 
 ## Checking the current backend
-If you create your simulation with loglevel set to DEBUG `fem.Simulation3D(..., loglevel='DEBUG') as m:` you will be able to see which version of Scipy is used during startup.
+If you create your simulation with loglevel set to DEBUG `fem.Simulation3D(..., loglevel='DEBUG') as m:` you will be able to see which scipy BLAS dependencies are used (if any).
+If you have a dependency used it looks like this.
 ```
 2025-06-17 21:44:46.766 | DEBUG    |  -    Scipy BLAS Build Dependencies info:
 2025-06-17 21:44:46.767 | DEBUG    |  -      - name: openblas
@@ -18,9 +19,21 @@ If you create your simulation with loglevel set to DEBUG `fem.Simulation3D(..., 
 2025-06-17 21:44:46.767 | DEBUG    |  -      - lib directory: /usr/local/lib
 2025-06-17 21:44:46.767 | DEBUG    |  -      - openblas configuration: USE_64BITINT= DYNAMIC_ARCH=1 DYNAMIC_OLDER= NO_CBLAS= NO_LAPACK= NO_LAPACKE= NO_AFFINITY=1 USE_OPENMP= SANDYBRIDGE MAX_THREADS=3
 ```
+Without OpenBLAS installed it looks like this:
+```
+2025-06-17 21:48:42.810 | DEBUG    |  -    Scipy BLAS Build Dependencies info:
+2025-06-17 21:48:42.810 | DEBUG    |  -      - name: Accelerate
+2025-06-17 21:48:42.810 | DEBUG    |  -      - found: True
+2025-06-17 21:48:42.810 | DEBUG    |  -      - version: unknown
+2025-06-17 21:48:42.810 | DEBUG    |  -      - detection method: extraframeworks
+2025-06-17 21:48:42.810 | DEBUG    |  -      - include directory: unknown
+2025-06-17 21:48:42.810 | DEBUG    |  -      - lib directory: unknown
+2025-06-17 21:48:42.810 | DEBUG    |  -      - openblas configuration: unknown
+2025-06-17 21:48:42.810 | DEBUG    |  -      - pc file directory: unknown
+```
 
 ## Windows
-Up to know, it seems that Scipy automatically takes the right libraries. Once people report issues with Scipy more information will follow.
+For Intel machines, Windows seems to pick the right backends for standard Scipy installation through Pip or Conda. With AMD processors we currently don't know the performance.
 
 ## MacOS (Intel)
 On older MacOS Intel systems it is known that Scipy doesn't always install Scipy with the right backend. For that reason we propose the following recipe courtesy of reddit user /u/Swipecat.
