@@ -1,10 +1,10 @@
-==Introduction
+# Introduction
 The parallel solver makes use of the SuperLU algorithm included in Scipy. SuperLU is significantly faster (2x to 3x) when running on openblas libraries than some others. The goal of this page is to check and make sure that SuperLU is compiled with the appropriate backend.
 
-=Windows
+##Windows
 Up to know, it seems that Scipy automatically takes the right libraries. Once people report issues with Scipy more information will follow.
 
-=MacOS (Intel)
+##MacOS (Intel)
 On older MacOS Intel systems it is known that Scipy doesn't always install Scipy with the right backend. For that reason we propose the following recipe.
 * Python version <=3.12
 Then 
@@ -15,9 +15,9 @@ pip install "scipy>=1.12"
 pip install scipy-openblas64
 ```
 
-=MacOS (ARM)
+##MacOS (ARM)
 We are in the processof figuring out how to optimize SuperLU on MacOS. More information will follow.
 
-=Linux
+##Linux
 It is currently not known how Scipy runs on Linux.
 
