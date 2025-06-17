@@ -19,17 +19,19 @@ python -m pip install --pre -i https://pypi.anaconda.org/scipy-wheels-nightly/si
 ```
 
 ## MacOS (ARM)
-We are in the process of figuring out how to optimize SuperLU on MacOS. More information will follow.
+We are in the process of figuring out how to optimise SuperLU on MacOS. More information will follow.
 
 ## Linux
 It is currently not known how Scipy runs on Linux.
 
 ## Compatibility table
-|    OS   | Arch. | PyPARDISO | OpenBLAS SuperLU |
-| ------- | ----- | --------- | ---------------- |
-| Windows | Intel |  ✅  |                  |
-| Windows |  AMD  |           |                  |
-| MacOS   | Intel |           |                  |
-| MacOS   |  ARM  |           |                  |
-| Linux   | Intel |           |                  |
-| Linux   |  AMD  |           |                  |
+SuperLU runs on all operating systems. The following table summarises the known compatibility of the direct solver libraries with different operating systems and CPU architectures.
+
+|    OS   | Arch. | PyPARDISO | SuperLU | SuperLU (OpenBLAS) |
+| ------- | ----- | --------- | ------- | ------------------ |
+| Windows | Intel |     ✅    |    ✅    | ✅ |
+| Windows |  AMD  |     ❓     |    ✅    | ❓ |
+| MacOS   | Intel |     ✅    |    ✅    | Python <=3.11 |
+| MacOS   |  ARM  |     ❌    |    ✅    | ❓ |
+| Linux   | Intel |     ❓     |    ✅    | ❓ |
+| Linux   |  AMD  |     ❓     |    ✅    | ❓ |
