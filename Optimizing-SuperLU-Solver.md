@@ -7,17 +7,15 @@ Up to know, it seems that Scipy automatically takes the right libraries. Once pe
 ## MacOS (Intel)
 On older MacOS Intel systems it is known that Scipy doesn't always install Scipy with the right backend. For that reason we propose the following recipe.
 * Python version <=3.12
-Then install scipy using:
+Uninstall existing scipy and numpy builds.
 ```
-export CMAKE_BUILD_PARALLEL_LEVEL=8
-export MAKEFLAGS="-j8"
-pip install --no-binary=:all: scipy  \
-    --config-settings="--blas=openblas" \
-    --config-settings="--lapack=openblas"
+pip uninstall scipy
+pip uninstall numpy
 ```
-Finally install scipy-openblas64
+Then install the anaconda version of scipy and numpy
 ```
-pip install scipy-openblas64
+python -m pip install --pre -i https://pypi.anaconda.org/scipy-wheels-nightly/simple scipy
+python -m pip install --pre -i https://pypi.anaconda.org/scipy-wheels-nightly/simple numpy
 ```
 
 ## MacOS (ARM)
