@@ -7,29 +7,42 @@ As far as we know, SuperLU will work on all operating systems. However, the Open
 We are working on writing the solvers such that **EMerge** works "out of the box" as well as possible. To assist with optimization we have the following instructions.
 
 ## Checking the current backend
-If you create your simulation with loglevel set to DEBUG `fem.Simulation3D(..., loglevel='DEBUG') as m:` you will be able to see which scipy BLAS dependencies are used (if any).
+You can see which Scipy dependencies are known by calling the `fem.superlu_info()` function. This will display something like this
 If you have a dependency used it looks like this.
 ```
-2025-06-17 21:44:46.766 | DEBUG    |  -    Scipy BLAS Build Dependencies info:
-2025-06-17 21:44:46.767 | DEBUG    |  -      - name: openblas
-2025-06-17 21:44:46.767 | DEBUG    |  -      - found: True
-2025-06-17 21:44:46.767 | DEBUG    |  -      - version: 0.3.21.dev
-2025-06-17 21:44:46.767 | DEBUG    |  -      - detection method: pkgconfig
-2025-06-17 21:44:46.767 | DEBUG    |  -      - include directory: /usr/local/include
-2025-06-17 21:44:46.767 | DEBUG    |  -      - lib directory: /usr/local/lib
-2025-06-17 21:44:46.767 | DEBUG    |  -      - openblas configuration: USE_64BITINT= DYNAMIC_ARCH=1 DYNAMIC_OLDER= NO_CBLAS= NO_LAPACK= NO_LAPACKE= NO_AFFINITY=1 USE_OPENMP= SANDYBRIDGE MAX_THREADS=3
+   Library info:
+     - user API: blas
+     - Internal API: openblas
+     - Num threads: 4
+   Library info:
+     - user API: blas
+     - Internal API: openblas
+     - Num threads: 4
+   Library info:
+     - user API: blas
+     - Internal API: mkl
+     - Num threads: 4
+   Scipy BLAS Build Dependencies info:
+     - name: openblas
+     - found: True
+     - version: 0.3.21.dev
+     - detection method: pkgconfig
+     - include directory: /usr/local/include
+     - lib directory: /usr/local/lib
+     - openblas configuration: USE_64BITINT= DYNAMIC_ARCH=1 DYNAMIC_OLDER= NO_CBLAS= NO_LAPACK= NO_LAPACKE= NO_AFFINITY=1 USE_OPENMP= SANDYBRIDGE MAX_THREADS=3
+     - pc file directory: /usr/local/lib/pkgconfig
 ```
 Without OpenBLAS installed it looks like this:
 ```
-2025-06-17 21:48:42.810 | DEBUG    |  -    Scipy BLAS Build Dependencies info:
-2025-06-17 21:48:42.810 | DEBUG    |  -      - name: Accelerate
-2025-06-17 21:48:42.810 | DEBUG    |  -      - found: True
-2025-06-17 21:48:42.810 | DEBUG    |  -      - version: unknown
-2025-06-17 21:48:42.810 | DEBUG    |  -      - detection method: extraframeworks
-2025-06-17 21:48:42.810 | DEBUG    |  -      - include directory: unknown
-2025-06-17 21:48:42.810 | DEBUG    |  -      - lib directory: unknown
-2025-06-17 21:48:42.810 | DEBUG    |  -      - openblas configuration: unknown
-2025-06-17 21:48:42.810 | DEBUG    |  -      - pc file directory: unknown
+    Scipy BLAS Build Dependencies info:
+      - name: Accelerate
+      - found: True
+      - version: unknown
+      - detection method: extraframeworks
+      - include directory: unknown
+      - lib directory: unknown
+      - openblas configuration: unknown
+      - pc file directory: unknown
 ```
 
 ## Windows
