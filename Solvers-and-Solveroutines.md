@@ -5,10 +5,10 @@ In the setup of this EMerge FEM library, the way how a problem is solved can be 
 Inside the your Simulation3D model that you make (check the introduction) there is a physics attribute which is the Electrodynamics3D class. Inside this class there is a `SolveRoutine` class instance. You can see it as following:
 
 ```python
-with fem.Simulation3D('demo') as m:
+with emerge.Simulation3D('demo') as m:
     m.physics.solveroutine
 ```
-The solveroutine and all other solver classes are shown in the file `fem.solver.py`.
+The solveroutine and all other solver classes are shown in the file `emerge/solver.py`.
 A SolveRoutine contains the general information on how a problem is solved.
 
 In the finite element method there are two types of problems that are solved:
