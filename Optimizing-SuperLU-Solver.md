@@ -72,7 +72,7 @@ As far as its known, this is harmless.
 We are in the process of figuring out how to optimise SuperLU on MacOS. More information will follow.
 
 ## Linux
-It is currently not known how Scipy runs on Linux.
+EMerge is known to work on Linux machines with PyPardiso on an intel machine. The SuperLU openBLAS performance needs to be verified.
 
 ## Compatibility table
 SuperLU runs on all operating systems. The following table summarises the known compatibility of the direct solver libraries with different operating systems and CPU architectures.
