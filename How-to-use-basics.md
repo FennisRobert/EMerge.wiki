@@ -6,7 +6,7 @@ In this wiki page I'd like to discuss how to use the fem library.
 
 To install, currently download the repository and place the "fem" folder in whatever folder you want to put your Python scripts in. Then you can import it as
 ```python
-import fem
+import emerge as em
 ```
 And use it
 
@@ -14,9 +14,9 @@ And use it
 The CAD and meshing library GMSH requires you to start and finalize the API. To automate this process and be sure that the API is closed even if your code crashes, all CAD and simulation interaction should be done inside the Simulation3D's context manager.
 
 ```python
-import fem
+import emerge as em
 
-with fem.Simulation3D("file_name", loglevel='INFO) as m:
+with em.Simulation3D("file_name", loglevel='INFO) as m:
     pass
 ```
 
@@ -26,10 +26,10 @@ You can set the loglevel to `DEBUG` if you need more information.
 Viewing your geometries, solutionts etc will be done through an interface class called `BaseDisplay`. A comprehensive class will be made for different plotting libraries like Pyvista, Mayavi etc. Matplotlib is quite slow in 3D. GMSH also has its own viewer. To view your geometry you can call the `model.view()` function. There currently exists a setup of a fairly well working viewing interface called the PVDisplay. To use it in your model you initialize it as:
 
 ```python
-import fem
-from fem.plotting.pyvista import PVDisplay
+import emerge as em
+from emerge.plotting.pyvista import PVDisplay
 
-with fem.Simulation3D('Combline_DEMO', PVDisplay, loglevel='DEBUG') as m:
+with em.Simulation3D('Combline_DEMO', PVDisplay, loglevel='DEBUG') as m:
     pass
 ```
 If you want, you can also create your own Display class.
@@ -40,27 +40,27 @@ If a mesh is not generated yet, you can still call the .view() method of your Si
 If you use a modern IDE with auto-completion and documentation you can call the following methods on your Simulation3D model:
 
 ```python
-import fem
-from fem.plotting.pyvista import PVDisplay
+import emerge as em
+from emerge.plotting.pyvista import PVDisplay
 
-with fem.Simulation3D('Combline_DEMO', PVDisplay, loglevel='DEBUG') as m:
+with em.Simulation3D('Combline_DEMO', PVDisplay, loglevel='DEBUG') as m:
     m.step1(...
 ```
 In software like VSCode this should show you how to proceed in the simulation (what to do next). There currently is not much instruction yet.  You can use the following template file for new simulations.
 
 ```python
-import fem
+import emerge as em
 import numpy as np
-from fem.plotting.pyvista import PVDisplay
+from emerge.plotting.pyvista import PVDisplay
 
 ## DEFINE CONSTANTS HERE
-with fem.Simulation3D('project_name_that_is_not_used', PVDisplay, loglevel='DEBUG') as m:
+with em.Simulation3D('project_name_that_is_not_used', PVDisplay, loglevel='DEBUG') as m:
     
     # CREATE GEOMETRIES USING THE FEM.MODELING OPTIONS
-    box = fem.modeling.Box(...)
+    box = em.modeling.Box(...)
     
     # DEFINE MATERIALS AND ASSIGN THEM
-    my_material = fem.Material(er=4, color=(...))
+    my_material = em.Material(er=4, color=(...))
     box.material = my_material
     
     # PASS ALL RESULTANT GEOMETRIES TO THE DEFINE_GEOMETRY() METHOD
