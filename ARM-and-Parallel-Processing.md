@@ -7,9 +7,9 @@ To remedy this there is a fast implementation of the SuperLU solver that will be
 To run parallel processes, all you have to do is simply call the `frequency_domain_par` method:
 
 ```python
-import fem
+import emerge as em
 
-with fem.Simulation3D(...) as m:
+with em.Simulation3D(...) as m:
     # Generate your geometry
     # Setup your physics
     data = m.physics.frequency_domain_par(njobs=3) 
