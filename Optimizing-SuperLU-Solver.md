@@ -83,7 +83,7 @@ SuperLU runs on all operating systems. The following table summarises the known 
 | Windows |  AMD  |     ✅     |    ✅    | ✅ |
 | MacOS   | Intel |     ✅    |    ✅    | Python <=3.11 |
 | MacOS   |  ARM  |     ❌    |    ✅    | ❓ |
-| Linux   | Intel |     ✅     |    ✅    | ❓ |
+| Linux   | Intel |     ✅     |    ✅    | ✅ |
 | Linux   |  AMD  |     ❓     |    ✅    | ❓ |
 
 ## Performance Metrics
