@@ -27,7 +27,7 @@ Viewing your geometries, solutionts etc will be done through an interface class 
 
 ```python
 import emerge as em
-from emerge.plot.pyvista import PVDisplay
+from emerge.pyvista import PVDisplay
 
 with em.Simulation3D('Combline_DEMO', PVDisplay, loglevel='DEBUG') as m:
     pass
@@ -41,7 +41,7 @@ If you use a modern IDE with auto-completion and documentation you can call the 
 
 ```python
 import emerge as em
-from emerge.plot.pyvista import PVDisplay
+from emerge.pyvista import PVDisplay
 
 with em.Simulation3D('Combline_DEMO', PVDisplay, loglevel='DEBUG') as m:
     m.step1(...
@@ -51,7 +51,7 @@ In software like VSCode this should show you how to proceed in the simulation (w
 ```python
 import emerge as em
 import numpy as np
-from emerge.plot.pyvista import PVDisplay
+from emerge.pyvista import PVDisplay
 
 ## DEFINE CONSTANTS HERE
 with em.Simulation3D('project_name_that_is_not_used', PVDisplay, loglevel='DEBUG') as m:
