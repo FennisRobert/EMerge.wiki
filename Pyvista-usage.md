@@ -2,7 +2,7 @@
 
 Displaying the geometry can be done in three ways.
  - When only a geometry is defined, only the GMSH display feature works currently. call .view() on your model object.
- - Using a BaseDisplay class instance such as the PVDisplay in `emerge.plotting.pyvista`.
+ - Using a BaseDisplay class instance such as the PVDisplay in `emerge.plot.pyvista`.
  - Using your own methods.
 
 # The philosophy
