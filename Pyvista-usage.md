@@ -6,7 +6,7 @@ Displaying the geometry can be done in three ways.
  - Using your own methods.
 
 # The philosophy
-The goal will be to port all "viewing" actions through a base class called the `BaseDisplay`. This is defined in `emerge.plotting.display.py`. The BaseDisplay class describes what kind of plotting features there are. Different derived classes such as `PVDisplay` can inherit from BaseDisplay. It thus functions as a Protocol or AbstractBaseClass.
+The goal will be to port all "viewing" actions through a base class called the `BaseDisplay`. This is defined in `emerge.plot.display.py`. The BaseDisplay class describes what kind of plotting features there are. Different derived classes such as `PVDisplay` can inherit from BaseDisplay. It thus functions as a Protocol or AbstractBaseClass.
 
 Eventually, anyone can design their own BaseDisplay implementation how they like it. Currently, the PyVista version is by far the best. Its load time is short and its fast for larger geometries (Matplotlib also has one that i'm working on but its really really slow).
 
