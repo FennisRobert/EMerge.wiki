@@ -61,6 +61,11 @@ Then install the anaconda version of scipy and numpy
 python -m pip install --pre -i https://pypi.anaconda.org/scipy-wheels-nightly/simple scipy
 python -m pip install --pre -i https://pypi.anaconda.org/scipy-wheels-nightly/simple numpy
 ```
+or simply
+```
+pip install --pre -i https://pypi.anaconda.org/scipy-wheels-nightly/simple scipy
+pip install --pre -i https://pypi.anaconda.org/scipy-wheels-nightly/simple numpy
+```
 
 It is known that this installation may output the following line in your terminal when importing emerge.
 ```
@@ -82,7 +87,7 @@ SuperLU runs on all operating systems. The following table summarises the known 
 | Windows | Intel |     ✅    |    ✅    | ✅ |
 | Windows |  AMD  |     ✅     |    ✅    | ✅ |
 | MacOS   | Intel |     ✅    |    ✅    | Python <=3.11 |
-| MacOS   |  ARM  |     ❌    |    ✅    | ❓ |
+| MacOS   |  ARM  |     ❌    |    ✅    | Python <=3.11 |
 | Linux   | Intel |     ✅     |    ✅    | ✅ |
 | Linux   |  AMD  |     ❓     |    ✅    | ❓ |
 
