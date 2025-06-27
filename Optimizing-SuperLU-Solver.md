@@ -49,7 +49,9 @@ Without OpenBLAS installed it looks like this:
 For Intel machines, Windows seems to pick the right backends for standard Scipy installation through Pip or Conda. With AMD processors we currently don't know the performance.
 
 ## MacOS (Intel and ARM)
-On older MacOS Intel systems it is known that Scipy doesn't always install Scipy with the right backend. For that reason we propose the following recipe courtesy of reddit user /u/Swipecat.
+On older MacOS Intel systems it is known that Scipy doesn't always install Scipy with the right backend. 
+For that reason we propose the following recipe courtesy of reddit user /u/Swipecat. It is verified that this also works for ARM systems. The improvement over Accelerate is marginal but present (about +25% faster).
+
 * Python version <=3.11
 Uninstall existing scipy and numpy builds.
 ```
@@ -61,15 +63,16 @@ Then install the anaconda version of scipy and numpy
 pip install --pre -i https://pypi.anaconda.org/scipy-wheels-nightly/simple scipy
 pip install --pre -i https://pypi.anaconda.org/scipy-wheels-nightly/simple numpy
 ```
-
+If this doesn't work you might have to add `python -m ...':
+```
+python -m pip install --pre -i https://pypi.anaconda.org/scipy-wheels-nightly/simple scipy
+python -m pip install --pre -i https://pypi.anaconda.org/scipy-wheels-nightly/simple numpy
+```
 It is known that this installation may output the following line in your terminal when importing emerge.
 ```
 /bin/sh: lscpu: command not found
 ```
 As far as its known, this is harmless.
-
-## MacOS (ARM)
-We are in the process of figuring out how to optimise SuperLU on MacOS. More information will follow.
 
 ## Linux
 EMerge is known to work on Linux machines with PyPardiso on an intel machine. The SuperLU openBLAS performance needs to be verified.
