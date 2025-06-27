@@ -48,7 +48,7 @@ Without OpenBLAS installed it looks like this:
 ## Windows
 For Intel machines, Windows seems to pick the right backends for standard Scipy installation through Pip or Conda. With AMD processors we currently don't know the performance.
 
-## MacOS (Intel)
+## MacOS (Intel and ARM)
 On older MacOS Intel systems it is known that Scipy doesn't always install Scipy with the right backend. For that reason we propose the following recipe courtesy of reddit user /u/Swipecat.
 * Python version <=3.11
 Uninstall existing scipy and numpy builds.
