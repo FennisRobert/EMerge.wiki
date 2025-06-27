@@ -58,11 +58,6 @@ pip uninstall numpy
 ```
 Then install the anaconda version of scipy and numpy
 ```
-python -m pip install --pre -i https://pypi.anaconda.org/scipy-wheels-nightly/simple scipy
-python -m pip install --pre -i https://pypi.anaconda.org/scipy-wheels-nightly/simple numpy
-```
-or simply
-```
 pip install --pre -i https://pypi.anaconda.org/scipy-wheels-nightly/simple scipy
 pip install --pre -i https://pypi.anaconda.org/scipy-wheels-nightly/simple numpy
 ```
