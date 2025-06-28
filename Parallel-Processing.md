@@ -16,7 +16,8 @@ data = m.physics.frequency_domain(parallel=True, njobs=3)
 ```
 
 # RAM Management
-By default, when you set `parallel=True`, all matrices for each frequency point will be pre-assembled and stored in the RAM memory. Especially with large sweeps and larger systems this can quickly clog your RAM memory. There are two ways in which you can prevent this from happening. First the `frequency_groups` optional argument can be used to specify exactly how many frequency steps you want to pre-assemble before solving. Setting this as a whole integer multiple of the number of threads used will solve your problem most efficiently.
+By default, when you set `parallel=True`, all matrices for each frequency point will be pre-assembled and stored in the RAM memory. 
+A rule of thumb is that every `100k DoF` yield a Sparse matrix occupying approximately `100MB` of RAM memory. Therefore, 100k DoF with a 100 point frequency sweep will take up 10GB of RAM. Especially with large sweeps and larger systems this can quickly clog your RAM memory. There are two ways in which you can prevent this from happening. First the `frequency_groups` optional argument can be used to specify exactly how many frequency steps you want to pre-assemble before solving. Setting this as a whole integer multiple of the number of threads used will solve your problem most efficiently.
 ```python
 data = m.physics.frequency_domain(parallel=True, njobs=3, frequency_groups=6) # will pre-assemble 6 matrices and then solve them over 3 threads
 ```
