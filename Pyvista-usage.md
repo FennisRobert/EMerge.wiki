@@ -11,29 +11,29 @@ The goal will be to port all "viewing" actions through a base class called the `
 Eventually, anyone can design their own BaseDisplay implementation how they like it. Currently, the PyVista version is by far the best. Its load time is short and its fast for larger geometries (Matplotlib also has one that i'm working on but its really really slow).
 
 # The PVDisplay class
-The PVDisplay class inherits from BaseDisplay. There are two ways to use it.
+The PVDisplay class inherits from BaseDisplay. As of version 0.2.0, the PVDisplay is used as the default display and no longer has to be manually included.
 
-In method 1 you pass the class type to the Simulation3D constructor in the beginning:
+Thus if you run:
 ```python
-with emerge.Simulation3D('Demo1_SIF', PVDisplay, 'DEBUG') as m:
+model = emerge.Simulation3D('Demo1_SIF')
 ```
-Then, the Simulation3D class will create an instance that can be accessed in the above example as `m.display`. This will automatically be used after meshing when you call `m.view()`.
+Then, the Simulation3D class will be automatically created which can then be accessed with `model.display`. This will automatically be used after meshing when you call `m.view()`.
 
 Another way is to manually create one. To do so, you must pass it with the models `Mesh3D` objecct.
 
 ```python
-with emerge.Simulation3D('Demo1_SIF') as m:
-    # Some code
-    display = PVDisplay(m.mesh)
-    display.add_object(my_shape, opacity=0.3, show_edges=True)
-    display.show()
+model = emerge.Simulation3D('Demo1_SIF')
+# Some code
+display = PVDisplay(model.mesh)
+display.add_object(my_shape, opacity=0.3, show_edges=True)
+display.show()
 ```
 or directly using the automatically created display:
 ```python
-with emerge.Simulation3D('Demo1_SIF', PVDisplay) as m:
-    # Some code
-    m.display = PVDisplay(m.mesh)
-    m.display.add_object(my_shape, opacity=0.3, show_edges=True)
-    m.display.show()
+model = emerge.Simulation3D('Demo1_SIF', PVDisplay)
+# Some code
+model.display = PVDisplay(model.mesh)
+model.display.add_object(my_shape, opacity=0.3, show_edges=True)
+model.display.show()
 ```
 You can look at the different methods of thee PVDisplay class to see what is available. The `add.object()` method is a wrapper around pyvistas `add_mesh()` function so all keyword arguments can be used here as well. 
