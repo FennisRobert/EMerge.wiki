@@ -9,8 +9,8 @@ To run parallel processes, all you have to do is simply call the `frequency_doma
 ```python
 import emerge as em
 
-with em.Simulation3D(...) as m:
-    # Generate your geometry
-    # Setup your physics
-    data = m.physics.frequency_domain_par(njobs=3) 
+m = em.Simulation3D(...):
+# Generate your geometry
+# Setup your physics
+data = m.physics.frequency_domain(parallel=True, njobs=3) 
 ```
