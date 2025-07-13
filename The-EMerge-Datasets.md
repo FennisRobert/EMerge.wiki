@@ -89,7 +89,10 @@ Inside each MWDat object you have the following data
            +---> freq=f1: MWField
            |
            +---> freq=fN: MWField
-
+   Param1=2, Param2=5:
+      - dict: Data
+      - scalars: BaseDataset
+       ...
 ```
 ## Multi-dimensional data
 You can run parametric sweeps in EMerge using the `.parameter_sweep()` function. The first argument to the parameter sweep is the the `clear_mesh` argument. If your parameter sweep changes the geometry of your model, you'll have to recompute the geometry and the mesh. In this case you'll have to make sure `clear_mesh=True`. If you change say only boundary conditions or material properties, you can keep the mesh in which case you may set `clear_mesh=False`. The next step is simply a list of keyword argument. The keyword argument name will be the variable name and the value should be a list of parameters. Lets look at this example where a frequency sweep is run for some width and length parameter.
