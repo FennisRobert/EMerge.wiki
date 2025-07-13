@@ -125,3 +125,23 @@ model.data.mw.scalar.grid: MWScalarGrid # Gritted scalar data.
 model.geo: Builder                      # A novel geometry builder interface
 model.select: Selector                  # A selector object with easy selection methods.
 ```
+
+# EMerge module
+The following is a quick overview of most important features/sub-modules in emerge
+
+```python
+emerge                 # The main namespace for EMerge
+emerge.geo             # Most geometry functions/objects/classes
+emerge.plot            # Convenient plot functions for emerge
+emerge.lib             # A collection of constants and materials
+
+# Objects, Classes and Functions
+emerge.Simulation3D                   # The main simulation object
+emerge.GCS                            # The global coordinate system
+emerge.CS, emerge.CoordinateSystem    # The coordinate system constructor
+emerge.Axis                           # A 3D axis/vector object
+emerge.XAX/YAX/ZAX                    # Defaults for the common axes
+emerge.HexCell/RectCell               # Interface for rect or hexagonal tilings
+emerge.Material                       # The Material class constructor
+emerge.howto                          # The _HowToClass instance that contains methods for tutorial/documentation.
+```
