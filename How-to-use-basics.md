@@ -103,3 +103,24 @@ Ex, Ey, Ez = data.field[11].interpolate(X,Y,Z,data.item(11).freq).E
 
 
 ```
+# The Simulation3D data structure
+The following is a summary of all relevant attributes of the Simulation3D class object.
+
+```python
+import emerge as em
+
+model = em.Simulation3D('name')
+
+model: Simulation3D                     # The simulation object
+model.mesh: Mesh3D                      # The mesh object
+model.mesher: Mesher                    # The mesher class with mesh command functions
+model.mw: Microwave3D                   # The Microwave physics class object
+model.mw.bc: BoundaryConditions         # The boundary condition container/manager
+model.display: PVDisplay                # The PyVista display interface
+model.data: SimulationDataset           # The container for all simulation data
+model.data.mw: MWData                   # All Microwave physics related data
+model.data.mw.field: MWField            # All 3D E-field data
+model.data.mw.scalar: MWScaler          # All scalar data like S-parameters
+model.data.mw.scalar.grid: MWScalarGrid # Gritted scalar data. 
+model.geo: Builder                      # A novel geometry builder interface
+```
