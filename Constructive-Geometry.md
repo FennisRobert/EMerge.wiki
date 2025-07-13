@@ -130,4 +130,12 @@ model.set_periodic_cell(periodic_cell) # Call this BEFORE setting up your mesh. 
 model.mw.bc.floquet_port(z=...) # If a periodic cell is defined, you can automatically generate a floquet port.
 periodic_cell.set_scanangle(30,45) # Defines the scan angle for the simulation. The appropriate phase shift will be automatically computed.
 ```
-Given a scan angle 
+Given a scan angle $\theta, \phi$, the propagation constants defining the phase shift are defined as following:
+
+$k_x = k_0 \sin(\theta)\cos(\phi)$
+
+$k_y = k_0 \sin(\theta)\sin(\phi)$
+
+$k_z = k_0 \cos(\theta)$
+
+
