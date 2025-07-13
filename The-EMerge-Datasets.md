@@ -26,6 +26,17 @@ The attributes of this dataset that are important are:
 
 The `scalar` and `field` properties are both of type `BaseDataset` which generalizes a list of simulation results. More about the BaseDataset now:
 
+## Auxilliary data and Simulation Reports
+Besides the scalar and field attributes, each physics dataset also has a place to store auxilliary data and simulation reports. The auxilliary data is imply a dict with string - value pairs and it will be created for a given set of parameters as well. In a simulation, you can access the last simulation iteration with the `.last` property. You can store some relevant data for your simulation such as boundary conditions that where valid at that time:
+
+```python
+for param in mymodel.parameter_sweep(True, param=[1,2,3,4]):
+    # Setup your simulation
+    data = mymodel.mw.frequency_domain()
+    data.last['bc'] = my_boundary_condition_data
+    data.last['other_values'] = 4
+```
+
 ## The BaseDataset object
 A `BaseDataset` object is essentially just a list of data entries. Whenever you run a frequency sweep, each sweep will store its data into a new entry in the dataset. The BaseDataset internally remembers a pairing of the simulation results itself and the variables it was simulated for. In that sense it is just a long list of datasets stored in order. 
 
@@ -52,6 +63,33 @@ Very often you want to get your results in the array structure that you simulate
 ```python
 freqs = model.data.mw.scalar.grid.freq
 S11 = model.data.mw.scalar.grid.S(1,1)
+```
+## The simulation data hierarchy.
+Simulation data can roughly be compartmentalized as following:
+```
++ --------- SimulationDataset ----------------+
+|+-Globals-+ +-------------MWData------------+|    
+||         | | +--Scalars---+ +----Field---+ ||
+||         | | |            | |            | ||
+||         | | +------------+ +------------+ ||
+|+---------+ +-------------------------------+|
++---------------------------------------------+
+```
+Inside each MWDat object you have the following data
+```
+   Param1=1, Param2=2:
+      - dict: Data
+      - scalars: BaseDataset
+           +---> freq=f1: MWScalars
+           +---> freq=f2: MWScalars
+           |
+           +---> freq=fN: MWScalars
+      - field: BaseDataset
+           +---> freq=f1: MWField
+           +---> freq=f1: MWField
+           |
+           +---> freq=fN: MWField
+
 ```
 ## Multi-dimensional data
 You can run parametric sweeps in EMerge using the `.parameter_sweep()` function. The first argument to the parameter sweep is the the `clear_mesh` argument. If your parameter sweep changes the geometry of your model, you'll have to recompute the geometry and the mesh. In this case you'll have to make sure `clear_mesh=True`. If you change say only boundary conditions or material properties, you can keep the mesh in which case you may set `clear_mesh=False`. The next step is simply a list of keyword argument. The keyword argument name will be the variable name and the value should be a list of parameters. Lets look at this example where a frequency sweep is run for some width and length parameter.
