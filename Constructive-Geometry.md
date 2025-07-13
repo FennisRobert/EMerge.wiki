@@ -10,11 +10,11 @@ m = em.Simulation3D('model_name')
 ## Adding basic shapes
 Most of the geometry options in EMerge can be accessed through its `.geo` submodule. Below is an overview of some standard ones:
 ```python
-
 box = em.geo.Box(width, depth, height, ...)
 sphere = em.geo.Sphere(radius, ...)
 cyllinder = em.geo.Cyllinder(radius, length, ...)
 plane = em.geo.Plane(ax1, ax2,...)
+horn = em.geo.Horn(...)
 ```
 
 To support geometry creation, EMerge often refers to some geometric cartesian primitives. These are
