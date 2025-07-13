@@ -72,3 +72,62 @@ mymodel['box2'] = em.geo.Box(...)
 
 mymodel.define_geometry()
 ```
+Because of this, you don't have to pass them to `.define_geometry()` anymore. 
+
+### Material and priority
+You can assign materials quite simply using the `.set_material()` method or by setting it directly. Materials can be created manually or ones can be chosen from the library in `em.lib`.
+
+```python
+
+my_material = em.Material(...)
+
+box = em.geo.Box(...).set_material(my_material)
+box.material = em.geo.COPPER #overwrite
+```
+Before the mesh is created, EMerge will execute a boolean fragment. This means that the entire simulation domain is cut up into strictly disjoint volumes. If two boxes intersect like so:
+```
+    +-----+
+    |  1  |
+ +--+--+  |
+ |  |  |  |
+ |  +--+--+
+ |  2  |
+ +---- +
+```
+They will be cut up in three volumes like this:
+```
+    +-----+
+    |  5  |
+ +--+--+  |
+ |  |4 |  |
+ |  +--+--+
+ |  3  |
+ +---- +
+```
+As you notice, the tags have changed. Exactly how tags are changed is hard to predict. To make object assignment consistent, EMerge re-maps the tags such that the box with tag (2) now has the tags (3,4) and box with tag (1) now has the tags (4,5).
+Clearly, domain (4) now is shared by both Box objects. If both have a different material, the last one submitted to the `.define_geometry() ` function will define the material. This is because by default, all objects and domains have a `priority` value set to `10`. You can change the priority by `.set_priority(5)`. A lower priority will always be overwritten by a higher priority. This way, you can create a domain, completely envelop it with a large air-box and then set the air-box priority to (1) so that all domains keep their material assignment except for the holes left over by air.
+
+## Advanced geometries
+Besides basic shapes, EMerge offers some extra features to create more advanced geometries. The exact implementation of these will not be explained here. The documentation is clearly stated. This will just be an overview of the options:
+ * `PCBLayouter`: A class representing a PCB with convenient methods for creating copper traces, ground planes, dielectric slabs, via's etc.
+ * `PMLBox`: A box that automatically adds PML regions with the appropriate material properties. Be careful with the number of layers.
+ * `Modeler`: This class is still under constriction. It is intended to simplify the process of creating many shapes in sequence. The philosophy is the same as the PCBLayouter but for generic 3D shapes.
+
+## The Builder class
+Your Simulation3D object has a `.geo` attribute which shows as a `Builder` class instance. This `Builder` object has all the same constructors and transformation features as the `em.geo` library. It is still under development but the intention is to bypass the need for the `.define_geometry()` method as the Builder class will manage all this information internally. This is still an experimental feature.
+
+## Periodic Cells
+To facility periodic environments, EMerge also has the `PeriodicCell` class feature. There are two types of periodic cells:
+ * `em.HexCell()`: A generic cell for hexagonal periodicity
+ * `em.RectCell()`: A generic cell for rectangular periodicity
+
+All periodic cells are always periodic in the XY-plane.
+These offer a convenient interface to set up periodic boundary conditions and scan settings. To setup a periodic environentment you can use the following steps:
+```python
+periodic_cell = em.HexCell() # Setup a cell definition
+volume = periodic_cell.volume(0, H) # Create a volume region that conforms to this cell automatically
+model.set_periodic_cell(periodic_cell) # Call this BEFORE setting up your mesh. The mesh on all periodic faces will automatically be copied.
+model.mw.bc.floquet_port(z=...) # If a periodic cell is defined, you can automatically generate a floquet port.
+periodic_cell.set_scanangle(30,45) # Defines the scan angle for the simulation. The appropriate phase shift will be automatically computed.
+```
+Given a scan angle 
