@@ -42,7 +42,7 @@ import emerge as em
 import numpy as np
 
 ## DEFINE CONSTANTS HERE
-m = em.Simulation3D('project_name_that_is_not_used')
+m = em.Simulation3D('project name')
     
 # CREATE GEOMETRIES USING THE FEM.MODELING OPTIONS
 box = em.modeling.Box(...)
@@ -52,7 +52,7 @@ my_material = em.Material(er=4, color=(...))
 box.material = my_material
 
 # PASS ALL RESULTANT GEOMETRIES TO THE DEFINE_GEOMETRY() METHOD
-m.define_geometry(box, feed1out, feed2out)
+m.define_geometry(box, some_other_geometry, some_final_geometry)
     
 # YOU CAN VIEW YOUR RESULT
 m.view()
@@ -61,33 +61,32 @@ m.view()
 m.physics.set_frequency(np.linspace(6e9, 8e9, 41)
 
 # OPTIONALLY SET YOUR MESHING RESOLUTION (0.25 means 0.25 of a wavelength)
-m.physics.resolution = 0.25
+m.mw.resolution = 0.25
 
 # GENERATE THE MESH
 m.generate_mesh()
 
 # VIEW THE MESH
 m.view()
+
 # CREATE BOUNDARY CONDITION OBJECTS
 # First create a selection of faces
-my_face m.select.face.near(...)
+my_face = m.select.face.near(...)
 
 # Then use them
-port1 = fem.bc.ModalPort(m.select.face.near(my_face, 1, True)
-pec = fem.bc.PEC(stripline_stuff)
-
-# PASS THE BOUNDARY CONDITIONS TO THE PHYSICS
-m.physics.assign(port1, pec)
+port1 = em.mw.bc.ModalPort(m.select.face.near(my_face, 1, True)
+pec = em.mw.bc.PEC(stripline_stuff)
 
 # (OPTIONAL) EXECUTE A MODAL ANALYSIS FOR ALL MODAL PORTS
-m.physics.modal_analysis(port1, 1, direct=True, TEM=True)
+m.mw.modal_analysis(port1, 1, direct=True, TEM=True)
 
 # EXECUTE THE FREQUENCY DOMAIN SIMULATION
-data = m.physics.frequency_domain()
+data = m.mw.frequency_domain()
 
 # EXTRACT YOUR SPARAMETERS
-f, S11 = data.ax('freq').S(1,1)
-f, S21 = data.ax('freq').S(2,1)
+f = data.scalar.grid.freq
+S11 = data.scalar.grid.S(1,1)
+S21 = data.scalar.grid.S(2,1)
 
 # CREATE SAMPLE POINTS TO FIND THE E-FIELD
 xs = np.linspace(0, Lbox, 41)
@@ -100,7 +99,7 @@ Y = Y.flatten()
 Z = Z.flatten()
 
 # INTERPOLATE THE RESULTS
-Ex, Ey, Ez = data.item(11).interpolate(X,Y,Z,data.item(11).freq).E
+Ex, Ey, Ez = data.field[11].interpolate(X,Y,Z,data.item(11).freq).E
 
 
 ```
