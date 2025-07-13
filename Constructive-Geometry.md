@@ -86,23 +86,23 @@ box.material = em.geo.COPPER #overwrite
 ```
 Before the mesh is created, EMerge will execute a boolean fragment. This means that the entire simulation domain is cut up into strictly disjoint volumes. If two boxes intersect like so:
 ```
-    +-----+
-    |  1  |
- +--+--+  |
- |  |  |  |
- |  +--+--+
- |  2  |
- +---- +
+     +-------+
+     |   1   |
+ +---+---+   |
+ |   |   |   |
+ |   +---+---+
+ |   2   |
+ +------ +
 ```
 They will be cut up in three volumes like this:
 ```
-    +-----+
-    |  5  |
- +--+--+  |
- |  |4 |  |
- |  +--+--+
- |  3  |
- +---- +
+     +-------+
+     |   5   |
+ +---+---+   |
+ |   | 4 |   |
+ |   +---+---+
+ |   3   |
+ +------ +
 ```
 As you notice, the tags have changed. Exactly how tags are changed is hard to predict. To make object assignment consistent, EMerge re-maps the tags such that the box with tag (2) now has the tags (3,4) and box with tag (1) now has the tags (4,5).
 Clearly, domain (4) now is shared by both Box objects. If both have a different material, the last one submitted to the `.define_geometry() ` function will define the material. This is because by default, all objects and domains have a `priority` value set to `10`. You can change the priority by `.set_priority(5)`. A lower priority will always be overwritten by a higher priority. This way, you can create a domain, completely envelop it with a large air-box and then set the air-box priority to (1) so that all domains keep their material assignment except for the holes left over by air.
