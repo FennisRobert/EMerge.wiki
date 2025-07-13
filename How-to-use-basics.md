@@ -119,8 +119,9 @@ model.mw.bc: BoundaryConditions         # The boundary condition container/manag
 model.display: PVDisplay                # The PyVista display interface
 model.data: SimulationDataset           # The container for all simulation data
 model.data.mw: MWData                   # All Microwave physics related data
-model.data.mw.field: MWField            # All 3D E-field data
-model.data.mw.scalar: MWScaler          # All scalar data like S-parameters
+model.data.mw.field: BaseDataset        # All 3D E-field data
+model.data.mw.scalar: BaseDataset       # All scalar data like S-parameters
+model.data.mw.field[0]: MWField         # A representation of field solution. Has convenient methods for cutplanes etc.
 model.data.mw.scalar.grid: MWScalarGrid # Gritted scalar data. 
 model.geo: Builder                      # A novel geometry builder interface
 model.select: Selector                  # A selector object with easy selection methods.
