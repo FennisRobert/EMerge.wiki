@@ -22,3 +22,20 @@ A rule of thumb is that every `100k DoF` yield a Sparse matrix occupying approxi
 data = m.mw.frequency_domain(parallel=True, njobs=3, frequency_groups=6) # will pre-assemble 6 matrices and then solve them over 3 threads
 ```
 Alternatively, if the systems get very large, you can cache them on the hard-drive. This incurs a serious IO penalty and is only adviced if you work with very large problems. In this case you can set `harddisc_threshold` and `harddisc_path`. The Threshold determines the number of Degrees of Freedom beyond which the system will automatically write the CSR matrices to the harddrive. The path will always be a new path specified by `harddisc_path` relative to the Python script. The solver will automatically cleanup all CSR matrix files after completing the simulation. If the path `harddisc_path` is empty afterwards, it will also remove the newly created path.
+
+# Multi-threaded vs Multi-process
+By default EMerge will run distributed solves using the multithreading capabilities of Python. The most timeconsuming step in a solution is the solving of the system of equations `Ax=b`. The implementation of SuperLU releases the GIL so multi-threading is usually the most efficient option. If you want, it is also possible to run your simulation in parallel using multi-processing. To do this you have to guard your entry-point by wrapping your script in a main function and calling that from a `if __name__ == "__main__":` statement like so
+
+```python
+import emerge as em
+
+def main():
+   
+    m = em.Simulation3D(...)
+    # setup here
+    m.mw.frequency_domain(parallel=True, multi_processing=True)
+
+if __name__ == "__main__":
+    main()
+```
+   
