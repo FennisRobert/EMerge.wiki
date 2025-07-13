@@ -122,3 +122,12 @@ m.mw.bc.LumpedPort(lumped_port, Z0=50)
 ```
 
 If you pass a lumped_port rectangle to the `LumpedPort` boundary-condition constructor, the width, height and orientation information will be automatically passed on.
+
+## Vias
+Vias generated during the layouting process have to be created as specific objects using the `.generate_vias()` method
+
+```python
+all_vias = pcbl.generate_vias(merge=True)
+
+model.mw.be.PEC(all_vias.outside())
+```
