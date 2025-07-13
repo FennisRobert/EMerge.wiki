@@ -6,7 +6,7 @@ Inside the your Simulation3D model that you make (check the introduction) there 
 
 ```python
 model = emerge.Simulation3D('demo')
-model.physics.solveroutine
+model.mw.solveroutine
 ```
 The solveroutine and all other solver classes are shown in the file `emerge/solver.py`.
 A SolveRoutine contains the general information on how a problem is solved.
