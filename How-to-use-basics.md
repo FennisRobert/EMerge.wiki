@@ -123,4 +123,5 @@ model.data.mw.field: MWField            # All 3D E-field data
 model.data.mw.scalar: MWScaler          # All scalar data like S-parameters
 model.data.mw.scalar.grid: MWScalarGrid # Gritted scalar data. 
 model.geo: Builder                      # A novel geometry builder interface
+model.select: Selector                  # A selector object with easy selection methods.
 ```
