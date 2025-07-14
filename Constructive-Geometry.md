@@ -20,7 +20,7 @@ horn = em.geo.Horn(...)
 To support geometry creation, EMerge often refers to some geometric cartesian primitives. These are
  * `em.CoordinateSystem()` or `em.CS()`: An object representing an orthonormal coordinate system at some origin. The standard coordinate system with the unit vectors x=(1,0,0), y=(0,1,0) and z=(0,0,1) at origin o=(0,0,0) is simply `em.GCS`.
  * `em.Axis()`: The primitive for a given axis in 3D space. The basic axes are predefined as `em.XAX`, `em.YAX` and `em.ZAX`. 
- * `em.Plane()': The primitive of two normal axes. The basic defined ones are `em.XYPlane` etc...
+ * `em.Plane()`: The primitive of two normal axes. The basic defined ones are `em.XYPlane` etc...
 
 Often geometries are defined in some strict geometrical orientation. For example, all cyllinders are always oriented along the Z-axis. To generate a cylinder along a different axis, you can pass a new coordinate system to it. You can derive coordinate systems from existing ones using methods such as `MYCS.displace(dx, dy, dz)` and `MYCS.rotate(...)`.
 
