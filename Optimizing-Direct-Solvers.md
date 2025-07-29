@@ -49,13 +49,3 @@ SuperLU runs on all operating systems. The following table summarises the known 
 | MacOS   |  ARM  |     ❌    |    ✅    | ✅ | Python <=3.11 |
 | Linux   | Intel |     ✅     |    ✅    | ❓ | ✅ |
 | Linux   |  AMD  |     ❓     |    ✅    | ❓ | ❓ |
-
-## Performance Metrics
-The performance of Pardiso vs SuperLU vs OpenBLAS SuperLU on a larger frequency sweep depends on multiple factors. The total cores available, RAM-memory, number of degrees of freedom (DOF), cache etc etc all play a roll in determining how optimal libraries work. In general, for large frequency sweeps on smaller problems, parallel SuperLU processes are faster than PARDISO because they are able to use the cores more optimal that Pardiso. On larger problems with more DOFs, PARDISO outperforms SuperLU. However, SuperLU with an OpenBLAS backend tends to outperform PARDISO slightly. The following tests are done on a Macbook Pro 2019 with an Intel CPU.
-
-Problem with 35kDOF
-1. SuperLU: 55 seconds (4 threads + OpenBLAS)
-2. PARDISO: 70 seconds
-3. SuperLU: 85 seconds (4 threads, accelerate)
-
-*PARDISO does not run well on multiple threads because it already uses multiple cores for the solution process*
