@@ -2,48 +2,9 @@
 One of the core philosophies of **EMerge** is that is should be easy to use and install without complicated package dependencies. 
 Sadly, due to differences in compatibility of high performance libraries, this is not always as easy as we hope. Different Python versions on different operating systems with different package managers may see different results.
 
-As far as we know, SuperLU will work on all operating systems. However, the OpenBLAS backend of Scipy that contains SuperLU is about 2 to 3 times faster than other backends. The level of optimisation with parallel threads also varies. Getting SuperLU to work with OpenBLAS is not always easy.
+As far as we know, SuperLU and UMFPACK will work on all operating systems. However, the OpenBLAS backend of Scipy that contains SuperLU is about 2 to 3 times faster than other backends. The level of optimization with parallel threads also varies. Getting SuperLU to work with OpenBLAS is not always easy.
 
 We are working on writing the solvers such that **EMerge** works "out of the box" as well as possible. To assist with optimization we have the following instructions.
-
-## Checking the current backend
-You can see which Scipy dependencies are known by calling the `fem.superlu_info()` function. This will display something like this
-If you have a dependency used it looks like this.
-```
-   Library info:
-     - user API: blas
-     - Internal API: openblas
-     - Num threads: 4
-   Library info:
-     - user API: blas
-     - Internal API: openblas
-     - Num threads: 4
-   Library info:
-     - user API: blas
-     - Internal API: mkl
-     - Num threads: 4
-   Scipy BLAS Build Dependencies info:
-     - name: openblas
-     - found: True
-     - version: 0.3.21.dev
-     - detection method: pkgconfig
-     - include directory: /usr/local/include
-     - lib directory: /usr/local/lib
-     - openblas configuration: USE_64BITINT= DYNAMIC_ARCH=1 DYNAMIC_OLDER= NO_CBLAS= NO_LAPACK= NO_LAPACKE= NO_AFFINITY=1 USE_OPENMP= SANDYBRIDGE MAX_THREADS=3
-     - pc file directory: /usr/local/lib/pkgconfig
-```
-Without OpenBLAS installed it looks like this:
-```
-    Scipy BLAS Build Dependencies info:
-      - name: Accelerate
-      - found: True
-      - version: unknown
-      - detection method: extraframeworks
-      - include directory: unknown
-      - lib directory: unknown
-      - openblas configuration: unknown
-      - pc file directory: unknown
-```
 
 ## Windows
 For Intel machines, Windows seems to pick the right backends for standard Scipy installation through Pip or Conda. With AMD processors we currently don't know the performance.
@@ -80,14 +41,14 @@ EMerge is known to work on Linux machines with PyPardiso on an intel machine. Th
 ## Compatibility table
 SuperLU runs on all operating systems. The following table summarises the known compatibility of the direct solver libraries with different operating systems and CPU architectures.
 
-|  **OS** | **Arch.** | **PyPARDISO** | **SuperLU** | **SuperLU (OpenBLAS)** |
-| ------- | ----- | --------- | ------- | ------------------ |
-| Windows | Intel |     ✅    |    ✅    | ✅ |
-| Windows |  AMD  |     ✅     |    ✅    | ✅ |
-| MacOS   | Intel |     ✅    |    ✅    | Python <=3.11 |
-| MacOS   |  ARM  |     ❌    |    ✅    | Python <=3.11 |
-| Linux   | Intel |     ✅     |    ✅    | ✅ |
-| Linux   |  AMD  |     ❓     |    ✅    | ❓ |
+|  **OS** | **Arch.** | **PyPARDISO** | **SuperLU** | **UMFPACK** | **SuperLU (OpenBLAS)** |
+| ------- | ----- | --------- | ------- |---| ------------------ |
+| Windows | Intel |     ✅    |    ✅    | ❓ | ✅ |
+| Windows |  AMD  |     ✅     |    ✅    | ❓ | ✅ |
+| MacOS   | Intel |     ✅    |    ✅    | ❓ | Python <=3.11 |
+| MacOS   |  ARM  |     ❌    |    ✅    | ✅ | Python <=3.11 |
+| Linux   | Intel |     ✅     |    ✅    | ❓ | ✅ |
+| Linux   |  AMD  |     ❓     |    ✅    | ❓ | ❓ |
 
 ## Performance Metrics
 The performance of Pardiso vs SuperLU vs OpenBLAS SuperLU on a larger frequency sweep depends on multiple factors. The total cores available, RAM-memory, number of degrees of freedom (DOF), cache etc etc all play a roll in determining how optimal libraries work. In general, for large frequency sweeps on smaller problems, parallel SuperLU processes are faster than PARDISO because they are able to use the cores more optimal that Pardiso. On larger problems with more DOFs, PARDISO outperforms SuperLU. However, SuperLU with an OpenBLAS backend tends to outperform PARDISO slightly. The following tests are done on a Macbook Pro 2019 with an Intel CPU.
